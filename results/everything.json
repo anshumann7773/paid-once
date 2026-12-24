@@ -1,0 +1,18 @@
+{
+ "system": "ledger",
+ "seconds": 15.0,
+ "servers killed": 14,
+ "connections cut": 18,
+ "answers lost on the way": 122,
+ "requests sent again": 1901,
+ "payments answered": 6045,
+ "accepted": 4834,
+ "paid more than once": 0,
+ "accepted but not in the books": 0,
+ "refused but paid": 0,
+ "cents created or lost": 0,
+ "accounts below zero": 0,
+ "balances that differ from the answers": 0,
+ "holds still open": 0,
+ "problems found by the proof": 0
+}

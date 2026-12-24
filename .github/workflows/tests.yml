@@ -23,6 +23,8 @@ jobs:
       - run: pytest -q
       - name: Kill servers while 40 clients pay
         run: python -m tools.storm --seconds 15
+      - name: The same with refunds and holds
+        run: python -m tools.storm --seconds 15 --everything
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 10
