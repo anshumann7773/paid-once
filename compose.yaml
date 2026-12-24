@@ -1,0 +1,14 @@
+# The passwords are for trying it on your own computer. Nothing here is reachable from outside.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: ledger }
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck: { test: pg_isready -U postgres, interval: 1s, retries: 30 }
+  api:
+    build: .
+    environment: { DATABASE_URL: "postgresql://postgres:ledger@postgres:5432/postgres" }
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: always
+volumes: { data: {} }
