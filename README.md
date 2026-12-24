@@ -6,6 +6,10 @@ same moment.** Double-entry bookkeeping in Postgres, with a small FastAPI server
 Your phone sends a payment and the train enters a tunnel. Did it work? The phone can't know, so it sends the payment
 again. A careless server charges you twice. This one recognises the request and repeats its first answer.
 
+**[Try it in your browser](https://anshumann7773.github.io/paid-once/)**
+
+[![Two payment servers after a crash: the ordinary one lost money, Paid Once did not](docs/page.jpg)](https://anshumann7773.github.io/paid-once/)
+
 ## Does it hold?
 
 `tools/storm.py` lets 40 clients pay each other through three server processes. Every second it kills one of them with
@@ -23,6 +27,12 @@ result. Then it compares what the clients were told with what is in the books. 1
 The first two are ordinary servers (`tools/simple.py`) that read a balance, check it and write the new one. The second one
 does it inside a transaction, which is the usual advice. It isn't enough: at Postgres' normal isolation level two payments
 can still read the same balance, and a payment that is sent again is simply a new payment.
+
+**With refunds and holds too.** `--everything` mixes payments, partial refunds, holds, captures and releases:
+6,045 answered requests while 14 servers were killed. Afterwards it rebuilds every balance only from the
+answers that the clients got, and compares it with the books. All of them were equal. To see whether this test can fail, I
+broke the ledger on purpose, so that it forgot the keys of refunds. The ledger's own proof found nothing, because every single
+refund was booked correctly. The comparison with the clients found 19 wrong balances.
 
 ## How it works
 
@@ -94,7 +104,7 @@ write make each payment slower.
 pip install -r requirements-dev.txt
 export DATABASE_URL=postgresql://postgres@localhost:5432/postgres   # any Postgres you may create databases in
 pytest
-python -m tools.storm
+python -m tools.storm --everything
 python -m tools.bench
 ```
 

@@ -88,5 +88,9 @@ See the table in the README.
 Tests for each rule, invented stories that are compared with a simple model, and the storm: real servers killed with
 `kill -9` while 40 clients pay. The same storm finds mistakes in the two ordinary servers, so it is able to find them.
 
+**Your proof says that the books are right. Is that enough?**
+No. If a customer is charged twice and both payments are booked cleanly, the books are perfect and the customer is still angry. The
+proof can't know what was *meant*. That is why the storm also compares the balances with the answers that the clients got.
+
 **What would you do next?**
 Logins and keys per client, saved daily balances for open accounts, and exchanging currencies.
