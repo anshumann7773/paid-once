@@ -1,0 +1,51 @@
+{
+ "clients": 40,
+ "runs": [
+  {
+   "system": "steps",
+   "seconds": 15.0,
+   "servers killed": 14,
+   "connections cut": 12,
+   "answers lost on the way": 112,
+   "requests sent again": 1823,
+   "payments answered": 5590,
+   "accepted": 4331,
+   "paid more than once": 67,
+   "accepted but not in the books": 0,
+   "refused but paid": 15,
+   "cents created or lost": 310212,
+   "accounts below zero": 0
+  },
+  {
+   "system": "transaction",
+   "seconds": 15.0,
+   "servers killed": 14,
+   "connections cut": 12,
+   "answers lost on the way": 123,
+   "requests sent again": 2154,
+   "payments answered": 6123,
+   "accepted": 4598,
+   "paid more than once": 70,
+   "accepted but not in the books": 0,
+   "refused but paid": 22,
+   "cents created or lost": 439972,
+   "accounts below zero": 0
+  },
+  {
+   "system": "ledger",
+   "seconds": 15.0,
+   "servers killed": 14,
+   "connections cut": 17,
+   "answers lost on the way": 118,
+   "requests sent again": 2078,
+   "payments answered": 6083,
+   "accepted": 4599,
+   "paid more than once": 0,
+   "accepted but not in the books": 0,
+   "refused but paid": 0,
+   "cents created or lost": 0,
+   "accounts below zero": 0,
+   "problems found by the proof": 0
+  }
+ ]
+}

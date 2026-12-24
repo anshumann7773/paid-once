@@ -92,7 +92,9 @@ async def client(servers: Servers, http: httpx.AsyncClient, choose: random.Rando
             try:
                 answer = await http.post(f"http://127.0.0.1:{port}/transfers", json=body, timeout=patience,
                                          headers={"Idempotency-Key": key})
-                if answer.status_code in (201, 422):
+                if answer.status_code in (201, 422) and choose.random() < 0.02:
+                    counts["answers lost on the way"] += 1
+                elif answer.status_code in (201, 422):
                     results[key] = answer.status_code == 201
                     continue
             except httpx.HTTPError:
@@ -150,7 +152,7 @@ async def storm(system: str, seconds: float, seed: int, server: str = db.DATABAS
     with psycopg.connect(server, autocommit=True) as admin:
         admin.execute(f"create database {name}")
     servers, results = Servers(system, url), {}
-    counts = {"servers killed": 0, "connections cut": 0, "requests sent again": 0}
+    counts = {"servers killed": 0, "connections cut": 0, "answers lost on the way": 0, "requests sent again": 0}
     try:
         prepare(system, url)
         await asyncio.gather(*map(servers.start, range(SERVERS)))
