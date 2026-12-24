@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paid Once: a payments ledger you can try to break</title>
+  <meta name="description" content="A payments ledger in Postgres. Lose answers, kill the server, pay twice, and see that every payment still happens once.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23123a6b'/><path d='M8 13h16M8 19h16' stroke='white' stroke-width='3.4' stroke-linecap='round'/></svg>">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header>
+    <h1>Every payment happens once</h1>
+    <p>Alice buys a coffee for €4.50. Her phone loses the answer, the server dies, two people pay in the same moment. Do
+      it to two payment servers, and watch their books. Both run on a real Postgres, here in your browser.</p>
+  </header>
+
+  <main>
+    <section aria-label="Make a payment">
+      <div id="actions" class="actions"></div>
+      <p id="status" class="status" role="status">Starting Postgres in your browser. This takes a few seconds.</p>
+      <div class="books">
+        <article id="ordinary"></article>
+        <article id="ledger"></article>
+      </div>
+      <p class="aside">Postgres in a browser has only one connection, so the page plays crashes and simultaneous payments step
+        by step. The measurements below come from real servers that were really killed.</p>
+    </section>
+
+    <section class="lab">
+      <h2>Break it yourself</h2>
+      <p>This is the ledger from above. You are the owner of the database, so you may do anything. Afterwards the proof adds
+        up all lines again and tells you what is wrong.</p>
+      <div id="examples" class="examples"></div>
+      <label for="sql">SQL</label>
+      <textarea id="sql" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <button id="run" class="main" disabled>Run it and prove the books</button>
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="measured">
+      <h2>The same with 40 clients and a killer</h2>
+      <p id="storm-about"></p>
+      <div class="scroll"><table id="storm"></table></div>
+      <p>The ordinary server with a transaction does what most tutorials recommend. It reads a balance, checks it and
+        writes the new one, all inside a transaction. That is not enough: two payments can still read the same balance,
+        and a payment that is sent again is a new payment.</p>
+    </section>
+  </main>
+  <footer><a href="https://github.com/anshumann7773/paid-once">Read the code and how it works</a></footer>
+</body>
+</html>
