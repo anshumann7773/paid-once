@@ -124,3 +124,5 @@ instead of being refused.
 - It has never handled real money.
 
 MIT licence
+
+I built this project with the help of an AI coding assistant.
